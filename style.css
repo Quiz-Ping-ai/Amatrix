@@ -3163,45 +3163,6 @@
     margin-top: 12px;
 }
 
-
-/* CORREÇÃO DO SCROLL DO MODAL DE NOVO TÓPICO */
-@media screen and (max-width: 600px) {
-
-    #topicModal {
-        overflow-y: auto;
-        overflow-x: hidden;
-        align-items: flex-start;
-        padding: 12px;
-        box-sizing: border-box;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    #topicModal .modal-box {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        max-height: calc(100dvh - 24px);
-        overflow: hidden;
-        margin: auto 0;
-        box-sizing: border-box;
-    }
-
-    #topicModal .modal-header {
-        flex-shrink: 0;
-    }
-
-    #topicModal .modal-body {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-y: auto;
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-y: contain;
-        touch-action: pan-y;
-    }
-}
-
-
 /* Formulário de resposta */
 .message-reply-form {
     margin: 12px 0 0 18px;
@@ -3262,26 +3223,28 @@
    AMATRIX — CELULAR
 ========================================= */
 
+
 @media screen and (max-width: 600px) {
 
     #topicModal {
-        overflow-y: auto;
-        overflow-x: hidden;
-        align-items: flex-start;
+        overflow: hidden;
+        align-items: center;
         justify-content: center;
         padding: 12px;
         box-sizing: border-box;
-        -webkit-overflow-scrolling: touch;
     }
 
     #topicModal .modal-box {
         display: flex;
         flex-direction: column;
         width: 100%;
+        max-width: 520px;
+        height: calc(100vh - 24px);
+        height: calc(100dvh - 24px);
         max-height: calc(100vh - 24px);
         max-height: calc(100dvh - 24px);
         overflow: hidden;
-        margin: auto 0;
+        margin: 0;
         box-sizing: border-box;
     }
 
@@ -3290,7 +3253,7 @@
     }
 
     #topicModal .modal-body {
-        flex: 1 1 auto;
+        flex: 1 1 0;
         min-height: 0;
         overflow-y: auto;
         overflow-x: hidden;
