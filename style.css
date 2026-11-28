@@ -3219,48 +3219,65 @@
 
 
 /* =========================================
-   CORREÇÃO DA ROLAGEM — NOVO TÓPICO
-   AMATRIX — CELULAR
+   AMATRIX — ROLAGEM DO NOVO TÓPICO
 ========================================= */
-
 
 @media screen and (max-width: 900px),
        screen and (max-height: 600px) {
 
     #topicModal {
-        overflow: hidden;
-        align-items: center;
+        display: none;
+        position: fixed;
+        inset: 0;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        align-items: flex-start;
         justify-content: center;
+
         padding: 12px;
         box-sizing: border-box;
+
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+    }
+
+    #topicModal.open {
+        display: flex;
     }
 
     #topicModal .modal-box {
-        display: flex;
-        flex-direction: column;
+        display: block;
+
         width: 100%;
         max-width: 520px;
-        height: calc(100vh - 24px);
-        height: calc(100dvh - 24px);
-        max-height: calc(100vh - 24px);
-        max-height: calc(100dvh - 24px);
-        overflow: hidden;
-        margin: 0;
+
+        height: auto;
+        max-height: none;
+
+        flex: 0 0 auto;
+
+        margin: 0 auto;
+
+        overflow: visible;
+
         box-sizing: border-box;
     }
 
     #topicModal .modal-header {
-        flex-shrink: 0;
+        position: relative;
     }
 
     #topicModal .modal-body {
-        flex: 1 1 0;
+        display: block;
+
+        height: auto;
         min-height: 0;
-        overflow-y: auto;
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-y: contain;
-        touch-action: pan-y;
+
+        overflow: visible;
+
+        padding: 20px;
     }
 
 }
