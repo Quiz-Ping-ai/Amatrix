@@ -3106,3 +3106,158 @@
     }
 
 }
+
+
+/* =====================================================
+   AMATRIX — RESPOSTAS AOS COMENTÁRIOS
+====================================================== */
+
+/* Área que reúne as respostas */
+.nested-replies {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 12px 0 0 18px;
+    padding-left: 12px;
+    border-left: 3px solid var(--pink-light);
+}
+
+/* Cartão de cada resposta */
+.nested-message {
+    padding: 12px;
+    background: #fff0f7;
+    border: 1px solid var(--pink-light);
+    border-radius: 12px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* Nome de quem respondeu */
+.nested-message strong {
+    display: block;
+    color: var(--pink-dark);
+    margin-bottom: 5px;
+}
+
+/* Texto da resposta */
+.nested-message p {
+    margin: 5px 0;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+/* Data da resposta */
+.nested-message small {
+    display: block;
+    margin-top: 7px;
+    color: #777;
+    font-size: 11px;
+}
+
+/* Área dos botões do comentário */
+.message-like-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* Formulário de resposta */
+.message-reply-form {
+    margin: 12px 0 0 18px;
+    padding: 13px;
+    background: #fff0f7;
+    border: 2px dashed var(--pink-light);
+    border-radius: 12px;
+}
+
+/* Campo de texto */
+.message-reply-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 75px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 2px solid var(--pink-light);
+    border-radius: 10px;
+    background: white;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+}
+
+.message-reply-form textarea:focus {
+    border-color: var(--pink);
+}
+
+/* Botões do formulário */
+.message-reply-form button {
+    margin: 3px 5px 3px 0;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+/* Ajustes para celular */
+@media (max-width: 600px) {
+    .nested-replies {
+        margin-left: 8px;
+        padding-left: 9px;
+    }
+
+    .message-reply-form {
+        margin-left: 8px;
+        padding: 10px;
+    }
+
+    .message-like-area button {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+}
+
+
+/* =========================================
+   CORREÇÃO DA ROLAGEM — NOVO TÓPICO
+   AMATRIX — CELULAR
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    #topicModal {
+        overflow-y: auto;
+        overflow-x: hidden;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 12px;
+        box-sizing: border-box;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #topicModal .modal-box {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow: hidden;
+        margin: auto 0;
+        box-sizing: border-box;
+    }
+
+    #topicModal .modal-header {
+        flex-shrink: 0;
+    }
+
+    #topicModal .modal-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        touch-action: pan-y;
+    }
+
+}
